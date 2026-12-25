@@ -4,49 +4,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>अधूरे अल्फ़ाज़ | अधूरा इश्क़</title>
+<title>अधूरे अल्फ़ाज़ - अधूरा इश्क़</title>
+
 <style>
 body {
+  margin: 0;
+  padding: 20px;
   background: #160d16;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 25px;
 }
+
+h1 {
+  color: #f5b5ce;
+  font-size: 34px;
+}
+
 .book {
   max-width: 420px;
   margin: 30px auto;
   padding: 25px;
   background: #30202e;
-  border-radius: 15px;
+  border-radius: 18px;
+  box-shadow: 0 0 20px #8c526c;
 }
-h1 { color: #f5b5ce; }
-.price { font-size: 30px; color: #ffd27d; }
+
+h2 {
+  color: #ffd27d;
+}
+
+.price {
+  font-size: 32px;
+  color: #ffd27d;
+  font-weight: bold;
+}
+
+.qr {
+  width: 230px;
+  max-width: 100%;
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+}
+
 button {
   background: #e9a6c1;
   color: #241321;
-  padding: 13px 22px;
-  border: 0;
-  border-radius: 8px;
-  font-size: 17px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
   margin: 10px;
+  cursor: pointer;
+}
+
+.note {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.6;
 }
 </style>
 </head>
+
 <body>
+
 <h1>अधूरे अल्फ़ाज़</h1>
 <p>लेखक: ध्रुव शर्मा</p>
+
 <div class="book">
-<h2>अधूरा इश्क़</h2>
-<p>एक अधूरी मोहब्बत की पूरी कहानी ❤️</p>
+
+<h2>अधूरा इश्क़ ❤️</h2>
+
+<p>एक अधूरी मोहब्बत की पूरी कहानी।</p>
+
 <p class="price">₹299</p>
-<h3>Paytm UPI Payment</h3>
+
+<h3>Paytm से भुगतान करें</h3>
+
+<img
+src="paytm-qr.png.PNG"
+alt="Paytm QR Code"
+class="qr"
+>
+
+<p>UPI ID:</p>
+
 <p id="upi">paytm.s54w8af@pty</p>
-<button onclick="navigator.clipboard.writeText('paytm.s54w8af@pty')">
+
+<button onclick="navigator.clipboard.writeText('paytm.s54w8af@pty').then(()=>alert('UPI ID Copy हो गई!'))">
 UPI ID Copy करें
 </button>
-<p>UPI ID से ₹299 भुगतान करें।</p>
-<p>भुगतान की पुष्टि होने के बाद ही किताब प्राप्त करें।</p>
+
+<p class="note">
+QR Code स्कैन करके ₹299 का भुगतान करें।
+<br><br>
+भुगतान की पुष्टि होने के बाद ही किताब डाउनलोड के लिए उपलब्ध होगी।
+</p>
+
 </div>
+
+<footer>
+<p>© 2026 अधूरे अल्फ़ाज़ | ध्रुव शर्मा</p>
+</footer>
+
 </body>
 </html>
