@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f1717">
+  <title>अधूरे अल्फ़ाज़ | ध्रुव शर्मा</title>
+  <meta name="description" content="ध्रुव शर्मा की किताब और कहानियाँ - अधूरा इश्क़">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2f1717;
+      --wine: #7a2429;
+      --rose: #a94d52;
+      --paper: #fbf7ef;
+      --cream: #f2e8d8;
+      --gold: #c7a36a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Serif Devanagari", Georgia, serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(122, 36, 41, .12);
+    }
+    .brand { font-size: 25px; font-weight: 700; letter-spacing: -.5px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--rose); }
+    .hero {
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 70px;
+      padding-block: 58px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--rose);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin-bottom: 24px;
+      font-family: "Tiro Devanagari Hindi", serif;
+      font-size: clamp(46px, 6vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+    .hero-copy { max-width: 610px; font-size: 19px; line-height: 1.75; color: #65494a; }
+    .actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 12px 22px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--wine); color: white; }
+    .button-secondary { border: 1px solid rgba(122, 36, 41, .35); }
+    .book-stage {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 55%, rgba(199, 163, 106, .24), transparent 48%),
+        var(--cream);
+      border-radius: 3px;
+    }
+    .book {
+      width: 235px;
+      aspect-ratio: 2 / 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 38px 24px 30px;
+      text-align: center;
+      color: #fff5e4;
+      background: linear-gradient(145deg, #762126, #3f1719);
+      border-left: 10px solid #4b1719;
+      box-shadow: 22px 24px 35px rgba(63, 23, 25, .23);
+      transform: rotate(-2deg);
+    }
+    .book-title { font-family: "Tiro Devanagari Hindi", serif; font-size: 38px; line-height: 1.12; }
+    .book-author { width: 100%; border-top: 1px solid rgba(255,255,255,.35); padding-top: 16px; font-size: 14px; }
+    section { padding-block: 88px; }
+    .section-heading { max-width: 720px; margin-bottom: 42px; }
+    .section-heading h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1.15; margin-bottom: 14px; }
+    .section-heading p { color: #715657; line-height: 1.8; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: white;
+      border: 1px solid rgba(122, 36, 41, .09);
+      padding: 32px;
+    }
+    .card-number { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+    .card h3 { margin: 18px 0 12px; font-size: 23px; }
+    .card p { color: #715657; line-height: 1.75; }
+    .book-section { background: #342020; color: #fff8ee; }
+    .book-layout {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .book-layout .book-stage { background: rgba(255,255,255,.055); }
+    .book-details h2 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 10px; }
+    .book-details .author { color: #dabda2; margin-bottom: 28px; }
+    .book-details .description { max-width: 620px; line-height: 1.85; color: #dbcac0; }
+    .price-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .price-card { border: 1px solid rgba(255,255,255,.16); padding: 20px; }
+    .price-card strong { display: block; font-size: 24px; margin: 5px 0 12px; }
+    .price-card small { display: block; color: #bda89d; line-height: 1.6; margin-bottom: 12px; }
+    .pay { color: #3a1e1e; background: #e8c98f; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: steps; }
+    .step { position: relative; padding-top: 58px; }
+    .step::before {
+      counter-increment: steps;
+      content: "0" counter(steps);
+      position: absolute;
+      top: 0;
+      color: var(--rose);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .step h3 { font-size: 21px; }
+    .step p { color: #715657; line-height: 1.75; }
+    .contact {
+      padding-block: 70px;
+      background: var(--cream);
+      text-align: center;
+    }
+    .contact h2 { font-size: 42px; }
+    .contact p { color: #715657; }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    footer { padding: 28px 0; font-size: 13px; color: #806c6c; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero, .book-layout { grid-template-columns: 1fr; }
+      .hero { gap: 42px; padding-block: 42px; }
+      .about-grid, .process-grid { grid-template-columns: 1fr; }
+      .book-layout { gap: 42px; }
+      .book-stage { min-height: 390px; }
+      .price-options { grid-template-columns: 1fr; }
+      section { padding-block: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav" aria-label="मुख्य नेविगेशन">
+      <a class="brand" href="#">अधूरे अल्फ़ाज़</a>
+      <div class="nav-links">
+        <a href="#about">हमारे बारे में</a>
+        <a href="#books">किताबें</a>
+        <a href="#process">कैसे खरीदें</a>
+        <a href="#contact">संपर्क</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <span class="eyebrow">कहानियाँ · एहसास · अधूरे ख़्वाब</span>
+        <h1>कुछ अल्फ़ाज़,<br>जो दिल में रह जाएँ।</h1>
+        <p class="hero-copy">उन कहानियों की दुनिया, जिन्हें पढ़कर आप सिर्फ़ पन्ने नहीं पलटते—बल्कि कुछ देर ख़ुद में खो जाते हैं।</p>
+        <div class="actions">
+          <a class="button button-primary" href="#books">किताबें देखें</a>
+          <a class="button button-secondary" href="#about">हमारी कहानी</a>
+        </div>
+      </div>
+      <div class="book-stage" aria-label="अधूरा इश्क़ किताब का कवर">
+        <div class="book">
+          <div class="book-title">अधूरा<br>इश्क़</div>
+          <div class="book-author">ध्रुव शर्मा</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">अधूरे अल्फ़ाज़ क्यों?</span>
+          <h2>हर कहानी का अंत होना ज़रूरी नहीं</h2>
+          <p>कुछ कहानियाँ पाठक के दिल में आगे लिखी जाती हैं।</p>
+        </div>
+        <div class="about-grid">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>दिल से लिखी कहानियाँ</h3>
+            <p>मोहब्बत, जुदाई और ज़िंदगी के उन एहसासों पर, जिन्हें कहना आसान नहीं।</p>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>लेखक की अपनी रचनाएँ</h3>
+            <p>यहाँ आपको ध्रुव शर्मा की कहानियाँ और आने वाली किताबें मिलेंगी।</p>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>अपनी पसंद की किताब</h3>
+            <p>डिजिटल PDF या छपी हुई पेपरबैक—दोनों में से अपनी पसंद चुनें।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="book-section" id="books">
+      <div class="container book-layout">
+        <div class="book-stage">
+          <div class="book">
+            <div class="book-title">अधूरा<br>इश्क़</div>
+            <div class="book-author">ध्रुव शर्मा</div>
+          </div>
+        </div>
+        <div class="book-details">
+          <span class="eyebrow">पहली पेशकश</span>
+          <h2>अधूरा इश्क़</h2>
+          <p class="author">लेखक: ध्रुव शर्मा</p>
+          <p class="description">एक ऐसी दास्तान, जिसमें कुछ जज़्बात कहे गए और कुछ हमेशा के लिए अधूरे रह गए। यह किताब डिजिटल PDF या प्रिंटेड पेपरबैक रूप में मँगाई जा सकेगी। डिलीवरी और PDF की उपलब्धता ऑर्डर की पुष्टि के बाद साझा की जाएगी।</p>
+          <div class="price-options">
+            <article class="price-card">
+              <span>Digital PDF</span>
+              <strong>₹299</strong>
+              <small>ई-बुक · डिजिटल डिलीवरी</small>
+              <a class="button pay" href="upi://pay?pa=7986027756@pthdfc&pn=Dhruv%20Sharma&am=299&cu=INR">₹299 UPI से दें</a>
+            </article>
+            <article class="price-card">
+              <span>Paperback Book</span>
+              <strong>₹299*</strong>
+              <small>छपी हुई किताब · डिलीवरी</small>
+              <a class="button pay" href="https://wa.me/917986027756?text=नमस्ते,%20मैं%20अधूरा%20इश्क़%20पेपरबैक%20किताब%20ऑर्डर%20करना चाहता/चाहती हूँ।">WhatsApp पर ऑर्डर करें</a>
+            </article>
+          </div>
+          <p style="margin:18px 0 0;color:#bda89d;font-size:13px">* पेपरबैक की शुरुआती सूची कीमत ₹299 है। अंतिम कीमत और शिपिंग ऑर्डर की पुष्टि के बाद तय होगी।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">खरीदने का तरीका</span>
+          <h2>ऑर्डर कैसे करें</h2>
+          <p>आसान तीन कदमों में अपना ऑर्डर शुरू करें।</p>
+        </div>
+        <div class="process-grid">
+          <article class="step">
+            <h3>किताब चुनें</h3>
+            <p>PDF या पेपरबैक में से अपनी पसंद चुनें।</p>
+          </article>
+          <article class="step">
+            <h3>UPI से भुगतान</h3>
+            <p>UPI ऐप खुलेगा। भुगतान करने के बाद WhatsApp पर ट्रांज़ैक्शन ID या स्क्रीनशॉट भेजें।</p>
+          </article>
+          <article class="step">
+            <h3>किताब प्राप्त करें</h3>
+            <p>भुगतान की पुष्टि के बाद PDF लिंक या डिलीवरी विवरण भेजा जाएगा।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>अपना ऑर्डर शुरू करें</h2>
+        <p>WhatsApp पर ऑर्डर करने के लिए नीचे दिए गए विकल्प का उपयोग करें।</p>
+        <div class="contact-links">
+          <a class="button button-primary" href="https://wa.me/917986027756?text=नमस्ते,%20मैं%20अधूरा%20इश्क़%20के बारे में जानकारी चाहता/चाहती हूँ।">WhatsApp: +91 7986027756</a>
+          <a class="button button-secondary" href="upi://pay?pa=7986027756@pthdfc&pn=Dhruv%20Sharma&am=299&cu=INR">UPI: 7986027756@pthdfc</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 अधूरे अल्फ़ाज़ · ध्रुव शर्मा</span>
+      <span>हर अधूरी बात, एक नई कहानी।</span>
+    </div>
+  </footer>
+</body>
+</html>
